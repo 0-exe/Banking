@@ -2,39 +2,42 @@ namespace fskdshgksjgdcbvdksjrgt
 {
     public class Konto
     {
-        public string KundeName { get; set; }
-        public string IBAN { get; set; }
-        public  double Kontostand { get; set; }
-        private List<string> transaktionsprotokoll = new List<string>();
+        public string _KundeName {get; set;}
+        public string _IBAN {get; set;}
+        public  double _Kontostand {get; set;} = 0.0;
+        public double _dispoLimit {get; set;}
+        public List<string> transaktionsprotokoll = new List<string>();
 
-        public Konto(string kundeName, string iban, double kontostand)
+        public Konto(string kundeName, string iban, double dispoLimit)
         {
-            KundeName = kundeName;
-            IBAN = iban;
-            Kontostand = kontostand;
+            _KundeName = kundeName;
+            _IBAN = iban;
+            _dispoLimit = -1 * dispoLimit;
         }
 
-        public bool Einzahlung(double betrag)
+        public bool Einzahlen(double betrag)
         {
             if (betrag > 0)
             {
-                Kontostand += betrag;
-                transaktionsprotokoll.Add($"Einzahlung: +{betrag:F2}€ | Kontostand: {Kontostand:F2}€");
+                _Kontostand += betrag;
+                transaktionsprotokoll.Add($" +{betrag:F2}€ | neu {_Kontostand:F2}€");
                 return true;
             }
             return false;
         }
 
-        public bool Abhebung(double betrag)
+        public bool Abheben(double betrag)
         {
-            if (betrag > 0 && betrag <= Kontostand)
+            if (betrag > 0 && betrag <= _Kontostand)
             {
-                Kontostand -= betrag;
-                transaktionsprotokoll.Add($"Abhebung: -{betrag:F2}€ | Kontostand: {Kontostand:F2}€");
+                _Kontostand -= betrag;
+                transaktionsprotokoll.Add($" -{betrag:F2}€ | neu {_Kontostand:F2}€");
                 return true;
             }
             return false;
         }
+
+     
 
         public List<string> GetTransaktionsprotokoll()
         {
@@ -45,5 +48,6 @@ namespace fskdshgksjgdcbvdksjrgt
         {
             transaktionsprotokoll.Clear();
         }
+
     }
 }

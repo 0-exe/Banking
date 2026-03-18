@@ -30,7 +30,7 @@
         private Label lblCharlie;
         private Label lblCharlieKontostand;
         private ListBox lstProtokollBob;
-        private ListBox lstProtokollCharlie;
+        private ListBox lstProtokollHans;
         private Button btnEinzahlenBob;
         private Button btnAbhebenBob;
         private Button btnEinzahlenCharlie;
@@ -82,7 +82,7 @@
             lblCharlie = new Label();
             lblCharlieKontostand = new Label();
             lstProtokollBob = new ListBox();
-            lstProtokollCharlie = new ListBox();
+            lstProtokollHans = new ListBox();
             btnEinzahlenBob = new Button();
             btnAbhebenBob = new Button();
             btnEinzahlenCharlie = new Button();
@@ -108,6 +108,7 @@
             lstProtokoll.Name = "lstProtokoll";
             lstProtokoll.Size = new Size(240, 191);
             lstProtokoll.TabIndex = 15;
+            lstProtokoll.SelectedIndexChanged += lstProtokoll_SelectedIndexChanged;
             // 
             // lblKundeName
             // 
@@ -146,7 +147,7 @@
             // numBetrag
             // 
             numBetrag.Font = new Font("Segoe UI", 21F);
-            numBetrag.Location = new Point(116, 454);
+            numBetrag.Location = new Point(116, 451);
             numBetrag.Maximum = new decimal(new int[] { 999999, 0, 0, 0 });
             numBetrag.Name = "numBetrag";
             numBetrag.Size = new Size(133, 45);
@@ -329,15 +330,16 @@
             lblCharlie.Font = new Font("Segoe UI", 26F, FontStyle.Bold);
             lblCharlie.Location = new Point(565, 189);
             lblCharlie.Name = "lblCharlie";
-            lblCharlie.Size = new Size(135, 47);
+            lblCharlie.Size = new Size(102, 47);
             lblCharlie.TabIndex = 12;
-            lblCharlie.Text = "Charlie";
+            lblCharlie.Text = "Hans";
+            lblCharlie.Click += lblCharlie_Click;
             // 
             // lblCharlieKontostand
             // 
             lblCharlieKontostand.AutoSize = true;
             lblCharlieKontostand.Font = new Font("Segoe UI", 26F, FontStyle.Bold);
-            lblCharlieKontostand.Location = new Point(688, 189);
+            lblCharlieKontostand.Location = new Point(687, 189);
             lblCharlieKontostand.Name = "lblCharlieKontostand";
             lblCharlieKontostand.Size = new Size(110, 47);
             lblCharlieKontostand.TabIndex = 13;
@@ -353,15 +355,15 @@
             lstProtokollBob.Size = new Size(240, 191);
             lstProtokollBob.TabIndex = 16;
             // 
-            // lstProtokollCharlie
+            // lstProtokollHans
             // 
-            lstProtokollCharlie.Font = new Font("Segoe UI", 10F);
-            lstProtokollCharlie.FormattingEnabled = true;
-            lstProtokollCharlie.HorizontalScrollbar = true;
-            lstProtokollCharlie.Location = new Point(565, 242);
-            lstProtokollCharlie.Name = "lstProtokollCharlie";
-            lstProtokollCharlie.Size = new Size(232, 191);
-            lstProtokollCharlie.TabIndex = 17;
+            lstProtokollHans.Font = new Font("Segoe UI", 10F);
+            lstProtokollHans.FormattingEnabled = true;
+            lstProtokollHans.HorizontalScrollbar = true;
+            lstProtokollHans.Location = new Point(565, 242);
+            lstProtokollHans.Name = "lstProtokollHans";
+            lstProtokollHans.Size = new Size(232, 191);
+            lstProtokollHans.TabIndex = 17;
             // 
             // btnEinzahlenBob
             // 
@@ -414,7 +416,7 @@
             // numBetragBob
             // 
             numBetragBob.Font = new Font("Segoe UI", 21F);
-            numBetragBob.Location = new Point(394, 454);
+            numBetragBob.Location = new Point(394, 451);
             numBetragBob.Maximum = new decimal(new int[] { 999999, 0, 0, 0 });
             numBetragBob.Name = "numBetragBob";
             numBetragBob.Size = new Size(133, 45);
@@ -426,7 +428,7 @@
             // numBetragCharlie
             // 
             numBetragCharlie.Font = new Font("Segoe UI", 21F);
-            numBetragCharlie.Location = new Point(672, 454);
+            numBetragCharlie.Location = new Point(672, 451);
             numBetragCharlie.Maximum = new decimal(new int[] { 999999, 0, 0, 0 });
             numBetragCharlie.Name = "numBetragCharlie";
             numBetragCharlie.Size = new Size(125, 45);
@@ -446,7 +448,7 @@
             Controls.Add(btnEinzahlenCharlie);
             Controls.Add(btnAbhebenBob);
             Controls.Add(btnEinzahlenBob);
-            Controls.Add(lstProtokollCharlie);
+            Controls.Add(lstProtokollHans);
             Controls.Add(lstProtokollBob);
             Controls.Add(lblCharlieKontostand);
             Controls.Add(lblCharlie);

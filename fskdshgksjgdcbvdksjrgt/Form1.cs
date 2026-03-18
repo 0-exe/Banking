@@ -2,13 +2,18 @@ namespace fskdshgksjgdcbvdksjrgt
 {
     public partial class Form1 : Form
     {
-        private Konto konto;
+
+        Bank bank = new Bank();
+        Konto konto1 = new Konto("Alice", "DE92", 0);
+        Konto konto2 = new Konto("Bob", "DE93", 0);;
+        Konto konto3 = new Konto("Hans", "DE94", 0);
+
+
 
         public Form1()
         {
             InitializeComponent();
-            // Starte mit initialisiertem Konto
-            konto = new Konto("Hugo", "DE92", 0);
+          
             AktualisiereAnzeige();
         }
 
@@ -16,10 +21,9 @@ namespace fskdshgksjgdcbvdksjrgt
         {
             double betrag = (double)numBetrag.Value;
 
-            if (konto.Einzahlung(betrag))
+            if (konto1.Einzahlen(betrag))
             {
                 AktualisiereAnzeige();
-                numBetrag.Value = 0;
             }
             else
             {
@@ -31,10 +35,9 @@ namespace fskdshgksjgdcbvdksjrgt
         {
             double betrag = (double)numBetrag.Value;
 
-            if (konto.Abhebung(betrag))
+            if (konto1.Abheben(betrag))
             {
                 AktualisiereAnzeige();
-                numBetrag.Value = 0;
             }
             else
             {
@@ -44,14 +47,15 @@ namespace fskdshgksjgdcbvdksjrgt
 
         private void AktualisiereAnzeige()
         {
-            lblKundeName.Text = konto.KundeName;
-            lblIBAN.Text = konto.IBAN;
-
+          
             lstProtokoll.Items.Clear();
-            foreach (var transaktion in konto.GetTransaktionsprotokoll())
+            foreach (var transaktion in konto1.GetTransaktionsprotokoll())
             {
                 lstProtokoll.Items.Add(transaktion);
             }
+
+
+
         }
 
         private void lblBobKontostand_Click(object sender, EventArgs e)
@@ -80,6 +84,16 @@ namespace fskdshgksjgdcbvdksjrgt
         }
 
         private void numTransfer_ValueChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void lblCharlie_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void lstProtokoll_SelectedIndexChanged(object sender, EventArgs e)
         {
 
         }
