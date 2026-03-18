@@ -53,5 +53,35 @@ namespace fskdshgksjgdcbvdksjrgt
                 lstProtokoll.Items.Add(transaktion);
             }
         }
+
+        private void lblBobKontostand_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void lblKundeName_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void numBetragBob_ValueChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void numBetragCharlie_ValueChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void numBetrag_ValueChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void numTransfer_ValueChanged(object sender, EventArgs e)
+        {
+
+        }
     }
 }

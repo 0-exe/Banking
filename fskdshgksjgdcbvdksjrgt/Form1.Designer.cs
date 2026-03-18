@@ -59,7 +59,6 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form1));
             lstProtokoll = new ListBox();
             lblKundeName = new Label();
             lblIBAN = new Label();
@@ -107,7 +106,7 @@
             lstProtokoll.HorizontalScrollbar = true;
             lstProtokoll.Location = new Point(9, 242);
             lstProtokoll.Name = "lstProtokoll";
-            lstProtokoll.Size = new Size(240, 194);
+            lstProtokoll.Size = new Size(240, 191);
             lstProtokoll.TabIndex = 15;
             // 
             // lblKundeName
@@ -116,17 +115,18 @@
             lblKundeName.Font = new Font("Segoe UI", 26F, FontStyle.Bold);
             lblKundeName.Location = new Point(9, 189);
             lblKundeName.Name = "lblKundeName";
-            lblKundeName.Size = new Size(103, 47);
+            lblKundeName.Size = new Size(101, 47);
             lblKundeName.TabIndex = 8;
             lblKundeName.Text = "Alice";
+            lblKundeName.Click += lblKundeName_Click;
             // 
             // lblIBAN
             // 
             lblIBAN.AutoSize = true;
             lblIBAN.Font = new Font("Segoe UI", 26F, FontStyle.Bold);
-            lblIBAN.Location = new Point(170, 189);
+            lblIBAN.Location = new Point(139, 189);
             lblIBAN.Name = "lblIBAN";
-            lblIBAN.Size = new Size(132, 47);
+            lblIBAN.Size = new Size(110, 47);
             lblIBAN.TabIndex = 9;
             lblIBAN.Text = "900 €";
             // 
@@ -137,7 +137,7 @@
             btnEinzahlung.Font = new Font("Segoe UI", 11F);
             btnEinzahlung.Location = new Point(9, 445);
             btnEinzahlung.Name = "btnEinzahlung";
-            btnEinzahlung.Size = new Size(101, 23);
+            btnEinzahlung.Size = new Size(101, 25);
             btnEinzahlung.TabIndex = 19;
             btnEinzahlung.Text = "Einzahlen";
             btnEinzahlung.UseVisualStyleBackColor = false;
@@ -146,22 +146,23 @@
             // numBetrag
             // 
             numBetrag.Font = new Font("Segoe UI", 21F);
-            numBetrag.Location = new Point(117, 445);
+            numBetrag.Location = new Point(116, 454);
             numBetrag.Maximum = new decimal(new int[] { 999999, 0, 0, 0 });
             numBetrag.Name = "numBetrag";
-            numBetrag.Size = new Size(132, 45);
+            numBetrag.Size = new Size(133, 45);
             numBetrag.TabIndex = 20;
             numBetrag.TextAlign = HorizontalAlignment.Center;
             numBetrag.Value = new decimal(new int[] { 100, 0, 0, 0 });
+            numBetrag.ValueChanged += numBetrag_ValueChanged;
             // 
             // btnAbhebung
             // 
             btnAbhebung.BackColor = Color.LightCoral;
             btnAbhebung.FlatStyle = FlatStyle.Popup;
             btnAbhebung.Font = new Font("Segoe UI", 11F);
-            btnAbhebung.Location = new Point(9, 474);
+            btnAbhebung.Location = new Point(9, 476);
             btnAbhebung.Name = "btnAbhebung";
-            btnAbhebung.Size = new Size(101, 23);
+            btnAbhebung.Size = new Size(101, 24);
             btnAbhebung.TabIndex = 21;
             btnAbhebung.Text = "Abheben";
             btnAbhebung.UseVisualStyleBackColor = false;
@@ -261,16 +262,16 @@
             btnUeberweisen.FlatAppearance.BorderSize = 2;
             btnUeberweisen.FlatStyle = FlatStyle.Flat;
             btnUeberweisen.Font = new Font("Segoe UI", 24F, FontStyle.Regular, GraphicsUnit.Pixel);
-            btnUeberweisen.Location = new Point(129, 40);
+            btnUeberweisen.Location = new Point(163, 39);
             btnUeberweisen.Name = "btnUeberweisen";
-            btnUeberweisen.Size = new Size(146, 42);
+            btnUeberweisen.Size = new Size(149, 42);
             btnUeberweisen.TabIndex = 3;
             btnUeberweisen.Text = "überweisen";
             btnUeberweisen.UseVisualStyleBackColor = true;
             // 
             // picPfeil
             // 
-            picPfeil.Image = (Image?)resources.GetObject("pfeil");
+            picPfeil.Image = Banking.Properties.Resources.supergraphic;
             picPfeil.Location = new Point(112, 87);
             picPfeil.Name = "picPfeil";
             picPfeil.Size = new Size(245, 33);
@@ -281,7 +282,7 @@
             // picLogo
             // 
             picLogo.BorderStyle = BorderStyle.FixedSingle;
-            picLogo.Image = (Image?)resources.GetObject("logo(hausdes geldes)");
+            picLogo.Image = Banking.Properties.Resources.hausdesgeldes;
             picLogo.Location = new Point(484, 47);
             picLogo.Name = "picLogo";
             picLogo.Size = new Size(313, 115);
@@ -292,21 +293,22 @@
             // numTransfer
             // 
             numTransfer.Font = new Font("Segoe UI", 21F);
-            numTransfer.Location = new Point(176, 123);
+            numTransfer.Location = new Point(183, 126);
             numTransfer.Maximum = new decimal(new int[] { 999999, 0, 0, 0 });
             numTransfer.Name = "numTransfer";
             numTransfer.Size = new Size(102, 45);
             numTransfer.TabIndex = 5;
             numTransfer.TextAlign = HorizontalAlignment.Center;
             numTransfer.Value = new decimal(new int[] { 800, 0, 0, 0 });
+            numTransfer.ValueChanged += numTransfer_ValueChanged;
             // 
             // lblBob
             // 
             lblBob.AutoSize = true;
             lblBob.Font = new Font("Segoe UI", 26F, FontStyle.Bold);
-            lblBob.Location = new Point(322, 189);
+            lblBob.Location = new Point(287, 189);
             lblBob.Name = "lblBob";
-            lblBob.Size = new Size(86, 47);
+            lblBob.Size = new Size(85, 47);
             lblBob.TabIndex = 10;
             lblBob.Text = "Bob";
             // 
@@ -314,19 +316,20 @@
             // 
             lblBobKontostand.AutoSize = true;
             lblBobKontostand.Font = new Font("Segoe UI", 26F, FontStyle.Bold);
-            lblBobKontostand.Location = new Point(446, 189);
+            lblBobKontostand.Location = new Point(417, 189);
             lblBobKontostand.Name = "lblBobKontostand";
-            lblBobKontostand.Size = new Size(132, 47);
+            lblBobKontostand.Size = new Size(110, 47);
             lblBobKontostand.TabIndex = 11;
             lblBobKontostand.Text = "880 €";
+            lblBobKontostand.Click += lblBobKontostand_Click;
             // 
             // lblCharlie
             // 
             lblCharlie.AutoSize = true;
             lblCharlie.Font = new Font("Segoe UI", 26F, FontStyle.Bold);
-            lblCharlie.Location = new Point(569, 189);
+            lblCharlie.Location = new Point(565, 189);
             lblCharlie.Name = "lblCharlie";
-            lblCharlie.Size = new Size(128, 47);
+            lblCharlie.Size = new Size(135, 47);
             lblCharlie.TabIndex = 12;
             lblCharlie.Text = "Charlie";
             // 
@@ -334,9 +337,9 @@
             // 
             lblCharlieKontostand.AutoSize = true;
             lblCharlieKontostand.Font = new Font("Segoe UI", 26F, FontStyle.Bold);
-            lblCharlieKontostand.Location = new Point(713, 189);
+            lblCharlieKontostand.Location = new Point(688, 189);
             lblCharlieKontostand.Name = "lblCharlieKontostand";
-            lblCharlieKontostand.Size = new Size(132, 47);
+            lblCharlieKontostand.Size = new Size(110, 47);
             lblCharlieKontostand.TabIndex = 13;
             lblCharlieKontostand.Text = "777 €";
             // 
@@ -347,7 +350,7 @@
             lstProtokollBob.HorizontalScrollbar = true;
             lstProtokollBob.Location = new Point(287, 242);
             lstProtokollBob.Name = "lstProtokollBob";
-            lstProtokollBob.Size = new Size(240, 194);
+            lstProtokollBob.Size = new Size(240, 191);
             lstProtokollBob.TabIndex = 16;
             // 
             // lstProtokollCharlie
@@ -357,7 +360,7 @@
             lstProtokollCharlie.HorizontalScrollbar = true;
             lstProtokollCharlie.Location = new Point(565, 242);
             lstProtokollCharlie.Name = "lstProtokollCharlie";
-            lstProtokollCharlie.Size = new Size(232, 194);
+            lstProtokollCharlie.Size = new Size(232, 191);
             lstProtokollCharlie.TabIndex = 17;
             // 
             // btnEinzahlenBob
@@ -367,7 +370,7 @@
             btnEinzahlenBob.Font = new Font("Segoe UI", 11F);
             btnEinzahlenBob.Location = new Point(287, 445);
             btnEinzahlenBob.Name = "btnEinzahlenBob";
-            btnEinzahlenBob.Size = new Size(101, 23);
+            btnEinzahlenBob.Size = new Size(101, 25);
             btnEinzahlenBob.TabIndex = 22;
             btnEinzahlenBob.Text = "Einzahlen";
             btnEinzahlenBob.UseVisualStyleBackColor = false;
@@ -377,9 +380,9 @@
             btnAbhebenBob.BackColor = Color.LightCoral;
             btnAbhebenBob.FlatStyle = FlatStyle.Popup;
             btnAbhebenBob.Font = new Font("Segoe UI", 11F);
-            btnAbhebenBob.Location = new Point(287, 474);
+            btnAbhebenBob.Location = new Point(287, 476);
             btnAbhebenBob.Name = "btnAbhebenBob";
-            btnAbhebenBob.Size = new Size(101, 23);
+            btnAbhebenBob.Size = new Size(101, 24);
             btnAbhebenBob.TabIndex = 23;
             btnAbhebenBob.Text = "Abheben";
             btnAbhebenBob.UseVisualStyleBackColor = false;
@@ -389,9 +392,9 @@
             btnEinzahlenCharlie.BackColor = Color.LightGreen;
             btnEinzahlenCharlie.FlatStyle = FlatStyle.Popup;
             btnEinzahlenCharlie.Font = new Font("Segoe UI", 11F);
-            btnEinzahlenCharlie.Location = new Point(599, 445);
+            btnEinzahlenCharlie.Location = new Point(565, 445);
             btnEinzahlenCharlie.Name = "btnEinzahlenCharlie";
-            btnEinzahlenCharlie.Size = new Size(101, 23);
+            btnEinzahlenCharlie.Size = new Size(101, 25);
             btnEinzahlenCharlie.TabIndex = 25;
             btnEinzahlenCharlie.Text = "Einzahlen";
             btnEinzahlenCharlie.UseVisualStyleBackColor = false;
@@ -401,9 +404,9 @@
             btnAbhebenCharlie.BackColor = Color.LightCoral;
             btnAbhebenCharlie.FlatStyle = FlatStyle.Popup;
             btnAbhebenCharlie.Font = new Font("Segoe UI", 11F);
-            btnAbhebenCharlie.Location = new Point(599, 474);
+            btnAbhebenCharlie.Location = new Point(565, 476);
             btnAbhebenCharlie.Name = "btnAbhebenCharlie";
-            btnAbhebenCharlie.Size = new Size(101, 23);
+            btnAbhebenCharlie.Size = new Size(101, 24);
             btnAbhebenCharlie.TabIndex = 26;
             btnAbhebenCharlie.Text = "Abheben";
             btnAbhebenCharlie.UseVisualStyleBackColor = false;
@@ -411,30 +414,32 @@
             // numBetragBob
             // 
             numBetragBob.Font = new Font("Segoe UI", 21F);
-            numBetragBob.Location = new Point(395, 445);
+            numBetragBob.Location = new Point(394, 454);
             numBetragBob.Maximum = new decimal(new int[] { 999999, 0, 0, 0 });
             numBetragBob.Name = "numBetragBob";
-            numBetragBob.Size = new Size(132, 45);
+            numBetragBob.Size = new Size(133, 45);
             numBetragBob.TabIndex = 24;
             numBetragBob.TextAlign = HorizontalAlignment.Center;
             numBetragBob.Value = new decimal(new int[] { 100, 0, 0, 0 });
+            numBetragBob.ValueChanged += numBetragBob_ValueChanged;
             // 
             // numBetragCharlie
             // 
             numBetragCharlie.Font = new Font("Segoe UI", 21F);
-            numBetragCharlie.Location = new Point(705, 445);
+            numBetragCharlie.Location = new Point(672, 454);
             numBetragCharlie.Maximum = new decimal(new int[] { 999999, 0, 0, 0 });
             numBetragCharlie.Name = "numBetragCharlie";
-            numBetragCharlie.Size = new Size(92, 45);
+            numBetragCharlie.Size = new Size(125, 45);
             numBetragCharlie.TabIndex = 27;
             numBetragCharlie.TextAlign = HorizontalAlignment.Center;
             numBetragCharlie.Value = new decimal(new int[] { 100, 0, 0, 0 });
+            numBetragCharlie.ValueChanged += numBetragCharlie_ValueChanged;
             // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(810, 517);
+            ClientSize = new Size(832, 539);
             Controls.Add(numBetragCharlie);
             Controls.Add(numBetragBob);
             Controls.Add(btnAbhebenCharlie);

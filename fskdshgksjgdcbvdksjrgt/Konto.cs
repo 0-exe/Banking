@@ -3,8 +3,8 @@ namespace fskdshgksjgdcbvdksjrgt
     public class Konto
     {
         public string KundeName { get; set; }
-        public string IBAN { get; set;
-        public  }double Kontostand { get; set; }
+        public string IBAN { get; set; }
+        public  double Kontostand { get; set; }
         private List<string> transaktionsprotokoll = new List<string>();
 
         public Konto(string kundeName, string iban, double kontostand)
