@@ -10,10 +10,10 @@ Kleine Banking-Demo als **Windows Forms**-Anwendung mit einfachen Konto-Operatio
 
 ## Projektstruktur
 
-- `/home/runner/work/Banking/Banking/fskdshgksjgdcbvdksjrgt/` – C#-WinForms-Projekt
-- `/home/runner/work/Banking/Banking/fskdshgksjgdcbvdksjrgt/Konto.cs` – Konto-Logik (Einzahlen/Abheben/Protokoll)
-- `/home/runner/work/Banking/Banking/fskdshgksjgdcbvdksjrgt/Form1.cs` – UI-Eventhandling
-- `/home/runner/work/Banking/Banking/fskdshgksjgdcbvdksjrgt/Form1.Designer.cs` – UI-Layout (Designer)
+- `fskdshgksjgdcbvdksjrgt/` – C#-WinForms-Projekt
+- `fskdshgksjgdcbvdksjrgt/Konto.cs` – Konto-Logik (Einzahlen/Abheben/Protokoll)
+- `fskdshgksjgdcbvdksjrgt/Form1.cs` – UI-Eventhandling
+- `fskdshgksjgdcbvdksjrgt/Form1.Designer.cs` – UI-Layout (Designer)
 
 ## Voraussetzungen
 
@@ -25,7 +25,7 @@ Kleine Banking-Demo als **Windows Forms**-Anwendung mit einfachen Konto-Operatio
 Im Repository-Root ausführen:
 
 ```bash
-dotnet run --project /home/runner/work/Banking/Banking/fskdshgksjgdcbvdksjrgt/Banking.csproj
+dotnet run --project ./fskdshgksjgdcbvdksjrgt/Banking.csproj
 ```
 
 ## Hinweise
